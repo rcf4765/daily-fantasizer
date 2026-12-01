@@ -1,0 +1,164 @@
+{
+ "week": 12,
+ "hero": {
+  "winner": 9,
+  "loser": 5,
+  "big": "7.58",
+  "label": "CeeDeez bench points, lost by 6.66"
+ },
+ "lead": {
+  "kicker": "Page one",
+  "headline": "Shough Benched Again, CeeDeez Loses",
+  "deck": "Tyler Shough scored 13.22 on the bench. Kirk Cousins started: 9.24. The best lineup would have won by 0.92.",
+  "paragraphs": [
+   "{T5} also started Breece Hall (2.3, projected 14.2) at flex over Mike Evans (5.9). D'Andre Swift's 29.2 and 20.4 apiece from CeeDee Lamb and Emeka Egbuka went to waste.",
+   "{S9} has won three straight and is 8–4, Javonte Williams leading with 33.3. {S5} has lost three straight, sits at 5–7 and still ranks fifth in all-play, 80–52."
+  ]
+ },
+ "sidebar": [
+  {
+   "style": "hi",
+   "kicker": "Strange but true",
+   "title": "Bills Defense Outscores Josh Allen",
+   "viz": {
+    "type": "bars",
+    "rows": [
+     {
+      "label": "Brandon Aubrey (K)",
+      "value": 9.0
+     },
+     {
+      "label": "Bills D/ST",
+      "value": 6.0
+     },
+     {
+      "label": "Josh Allen (QB)",
+      "value": 3.54,
+      "alt": true
+     }
+    ]
+   },
+   "text": "{S8} started Josh Allen and the Bills D/ST. Projected 16.9, Allen scored 3.54: less than his own defense and less than the kicker."
+  }
+ ],
+ "recaps": {
+  "9-5": {
+   "headline": "See Page One",
+   "text": "Javonte Williams 33.3, Chris Olave 19.9. D'Andre Swift 29.2 led CeeDeez."
+  },
+  "1-12": {
+   "headline": "Bananini Wins Four Straight",
+   "text": "DeVonta Smith 43.0 on a 13.3 projection, Zay Flowers 22.0. Bucky Irving 29.7 led Bedazzled."
+  },
+  "8-4": {
+   "headline": "Gibbs Carries Beefy Past Bruisers",
+   "text": "Jahmyr Gibbs 48.2, the week's top player. Bijan Robinson 26.3 and Dak Prescott 25.54 for the Bruisers."
+  },
+  "10-7": {
+   "headline": "Pony Wins Ugly",
+   "text": "Omarion Hampton 19.9, Drake London 16.8. The 49ers D/ST's 16.0 led Magnificent."
+  },
+  "6-2": {
+   "headline": "IDK Upsets the Doughboys",
+   "text": "Blake Corum 28.5, C.J. Stroud 24.54, Ka'imi Fairbairn 17.0. Christian McCaffrey 19.1 led Detroit."
+  },
+  "11-3": {
+   "headline": "Kazakhstan Posts the Week's High",
+   "text": "Chuba Hubbard 44.0, Rome Odunze 26.7, Steelers D/ST 26.0. Trey McBride 18.7 for 8D."
+  }
+ },
+ "honor": {
+  "team": 12,
+  "big": "0.00",
+  "big_label": "pts left on bench",
+  "kicker": "Manager of the week",
+  "title": "Big Bedazzled Balls",
+  "text": "Perfect lineup and the week's third-highest score, 150.54. Lost by 6.76 anyway. Chris Rodriguez Jr., picked up this week, scored 21.8 at flex."
+ },
+ "blotter": [
+  {
+   "team": 1,
+   "title": "Benched Jonathan Taylor's 32.9",
+   "text": "Jakobi Meyers started instead: 12.0. Won anyway, so no charges."
+  },
+  {
+   "team": 8,
+   "title": "Benched Deebo Samuel's 16.9",
+   "text": "George Pickens started instead: 11.7. Won by 7.0 anyway."
+  },
+  {
+   "team": 5,
+   "title": "Started the Jaguars D/ST",
+   "text": "Projected 8.7, scored 2.0. The kicker outscored it by 12."
+  },
+  {
+   "team": 4,
+   "title": "Started the Texans D/ST",
+   "text": "Projected 6.5, scored 1.0. Fell to 2–10."
+  }
+ ],
+ "missing": [
+  {
+   "team": 9,
+   "player": "Jayden Daniels",
+   "text": "7.1 on a 19.4 projection."
+  },
+  {
+   "team": 4,
+   "player": "Saquon Barkley",
+   "text": "0.7 on a 12.3 projection."
+  },
+  {
+   "team": 1,
+   "player": "Isaiah Likely",
+   "text": "4.0 on a 12.7 projection."
+  },
+  {
+   "team": 8,
+   "player": "Jaylen Warren",
+   "text": "5.6 on an 11.5 projection."
+  }
+ ],
+ "pecking_notes": {
+  "12": "First in all-play, 100–32.",
+  "8": "Gibbs 48.2, the week's top player.",
+  "1": "Four straight wins, now 9–3.",
+  "11": "Season-high 168.0, 11–0 all-play.",
+  "5": "Three straight losses, now 5–7.",
+  "2": "Season-low 87.92, two straight losses.",
+  "9": "Three straight wins, now 8–4.",
+  "7": "Left 66.5 on the bench.",
+  "4": "Now 2–10 after a 7-point loss.",
+  "10": "Won with 93.92, now 5–7.",
+  "6": "Eliminated, still beat a contender.",
+  "3": "0–11 in all-play again."
+ },
+ "forecast_blurbs": {
+  "8-3": "Biggest spread of the week: 53.0.",
+  "11-7": "Kazakhstan riding a two-game win streak.",
+  "4-12": "Bedazzled favored by 29.0.",
+  "10-2": "Doughboys trying to stop two straight.",
+  "1-9": "Closest line of the week: 8.0.",
+  "6-5": "CeeDeez trying to stop three straight."
+ },
+ "upsets": {
+  "6-2": {
+   "headline": "3–8 IDK Mugs the Doughboys",
+   "text": "Already eliminated, {S6} came back to wreck a contender by 19.02. {S2} started Tee Higgins at a projected zero, got 0.0 from the Lions D/ST and posted a season-low 87.92."
+  },
+  "10-7": {
+   "headline": "Magnificent Benches 66.5, Loses Anyway",
+   "text": "{S10} won with 93.92 and will gladly take it. {S7} benched a 42-point running back and Jaxon Smith-Njigba's 26.8, went 1–10 in all-play and lost by 7.96."
+  },
+  "11-3": {
+   "headline": "Kazakhstan Hangs 168 on 8D",
+   "text": "{S11} posted a season-high 168.0, went 11–0 in all-play and won by 91.4. {S3} started three projected zeros, got 2.5 from Ja'Marr Chase and was 0–11 in all-play again."
+  }
+ },
+ "breaking": {
+  "1": {
+   "headline": "Bananini Punches the League's First Ticket",
+   "text": "{S1} is 9–3 and the first team into the playoffs, with two weeks to spare. Four straight wins, 157.3 this week. Next target: a first-round bye."
+  }
+ }
+}
