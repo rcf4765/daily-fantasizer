@@ -1,0 +1,192 @@
+{
+ "week": 13,
+ "hero": {
+  "winner": 2,
+  "loser": 10,
+  "big": "134.52",
+  "label": "Week's high score"
+ },
+ "lead": {
+  "kicker": "Page one",
+  "headline": "Doughboys Go 11–0 in All-Play",
+  "deck": "Three starters came off the wire this week, and the Doughboys still left nothing on the bench.",
+  "paragraphs": [
+   "Ladd McConkey, added off the wire, scored 17.2 on a 7.9 projection. Brock Purdy put up 29.32, Christian McCaffrey 24.8 and Tetairoa McMillan 22.4.",
+   "{T10} scored 108.72, its most since week 7, and lost by 25.8. Drake London had 22.8, fresh pickup AJ Barner 16.6 and Cameron Dicker kicked 15.0."
+  ]
+ },
+ "sidebar": [
+  {
+   "style": "hi",
+   "kicker": "Strange but true",
+   "title": "8D's Bench Would Have Won",
+   "viz": {
+    "type": "bars",
+    "rows": [
+     {
+      "label": "8D best lineup",
+      "value": 116.52
+     },
+     {
+      "label": "Big Beefy Boys",
+      "value": 102.98
+     },
+     {
+      "label": "8D as started",
+      "value": 88.0,
+      "alt": true
+     }
+    ]
+   },
+   "text": "{S3} again started three players projected for zero, QB Jaxson Dart among them, with Bo Nix's 22.42 on the bench. The best lineup beats {S8} by 13.54."
+  }
+ ],
+ "recaps": {
+  "2-10": {
+   "headline": "See Page One",
+   "text": "Devin Singletary 11.2, Harold Fannin Jr. 11.1. Jared Goff 15.32 for Pony."
+  },
+  "4-12": {
+   "headline": "Bruisers Stun Bedazzled",
+   "text": "Saquon Barkley 23.8, Aaron Jones Sr. 16.8. Bucky Irving 20.8 led Bedazzled; Kyren Williams 2.5."
+  },
+  "9-1": {
+   "headline": "Travis Wins Fourth Straight",
+   "text": "Justin Jefferson 40.9, Christian Watson 20.3. Isaiah Likely 18.7 led Bananini."
+  },
+  "8-3": {
+   "headline": "Beefy Handles 8D",
+   "text": "Jahmyr Gibbs 23.5, Josh Allen 21.68. Carnell Tate 30.7 and Ja'Marr Chase 29.2 for 8D."
+  },
+  "5-6": {
+   "headline": "Golden Leads CeeDeez Rout",
+   "text": "Matthew Golden 25.6 at flex, Kirk Cousins 21.68. Zach Charbonnet 26.5 led IDK."
+  },
+  "11-7": {
+   "headline": "Kazakhstan Wins Third Straight",
+   "text": "Rome Odunze 29.9, Caleb Williams 21.16. Tyler Allgeier 21.8 led Magnificent."
+  }
+ },
+ "honor": {
+  "team": 2,
+  "big": "0.00",
+  "big_label": "pts left on bench",
+  "kicker": "Manager of the week",
+  "title": "Detroit Doughboys",
+  "text": "The best possible lineup, start to finish. Seven of nine starters beat their projections, and the Lions D/ST more than doubled its 4.3 with 10.0."
+ },
+ "blotter": [
+  {
+   "team": 6,
+   "title": "Started Tre Tucker, Projected Zero",
+   "text": "Got 0.0. Travis Etienne Jr. scored 13.4 on the bench."
+  },
+  {
+   "team": 8,
+   "title": "Started George Pickens",
+   "text": "Projected 16.5, scored 5.3. Won by 14.98 anyway."
+  },
+  {
+   "team": 10,
+   "title": "Benched Tank Dell's 6.5",
+   "text": "Malik Nabers started instead: 4.7 on a 13.5 projection."
+  },
+  {
+   "team": 5,
+   "title": "Started the Jaguars D/ST, Again",
+   "text": "Projected 5.1, scored 1.0, a week after scoring 2.0."
+  }
+ ],
+ "missing": [
+  {
+   "team": 5,
+   "player": "D'Andre Swift",
+   "text": "3.5 on a 14.9 projection."
+  },
+  {
+   "team": 10,
+   "player": "Omarion Hampton",
+   "text": "4.9 on an 11.8 projection."
+  },
+  {
+   "team": 6,
+   "player": "Sam LaPorta",
+   "text": "5.3 on an 11.4 projection."
+  },
+  {
+   "team": 3,
+   "player": "Josh Jacobs",
+   "text": "10.7 on a 15.1 projection."
+  }
+ ],
+ "pecking_notes": {
+  "12": "Still first in all-play, 100–43.",
+  "8": "League-high 1,667.58 points for.",
+  "11": "Three straight wins, perfect lineup.",
+  "5": "Fourth in all-play, eliminated anyway.",
+  "1": "Four-game win streak snapped.",
+  "2": "Snapped a two-game skid.",
+  "9": "Four straight wins, now 9–4.",
+  "7": "Two straight losses, now 6–7.",
+  "4": "Two wins in the last three.",
+  "10": "Fell to 5–8, eliminated.",
+  "6": "Charbonnet 26.5 at flex.",
+  "3": "Season all-play: 14–129."
+ },
+ "forecast_blurbs": {
+  "3-7": "Two eliminated teams, playing for pride.",
+  "12-8": "Bye on the line, Beefy by 1.0.",
+  "2-11": "Two playoff teams, Kazakhstan by 5.0.",
+  "9-4": "Travis chasing a fifth straight win.",
+  "5-10": "Both eliminated; CeeDeez by 25.5.",
+  "6-1": "Biggest spread: Bananini by 30.5."
+ },
+ "upsets": {
+  "4-12": {
+   "headline": "Last-Place Bruisers Topple Bedazzled",
+   "text": "{S4} came in 2–10 and dead last and took down No. 2. {S12} hit a season-low 81.24, went 0–11 in all-play and benched Mahomes' 13.2 to start Burrow's 10.24."
+  },
+  "9-1": {
+   "headline": "Jefferson 40.9 Knocks Off No. 1",
+   "text": "{S9} got 0.4 from its quarterback and beat the league leader anyway, behind Justin Jefferson's 40.9. {S1} benched Jordan Love's 23.76 for Sam Darnold: 6.28."
+  },
+  "11-7": {
+   "headline": "Kazakhstan Flattens Magnificent by 26",
+   "text": "{S11} started a perfect lineup and won by 26.52; Rome Odunze scored 29.9 on a 10.9 projection. {S7} got 5.2 from Jaxon Smith-Njigba and 3.7 from fresh pickup Tucker Kraft."
+  }
+ },
+ "breaking": {
+  "8": {
+   "headline": "Beefy Boys Punch Their Ticket",
+   "text": "{S8} is 9–4 and in, with the league's most points, 1,667.58. Two straight wins and a shot at a bye next week."
+  },
+  "9": {
+   "headline": "Travis Is In After a 1–2 Start",
+   "text": "{S9} opened 1–2 and has gone 8–2 since. Four straight wins, 9–4, and a playoff spot locked with a week to spare."
+  },
+  "12": {
+   "headline": "Bedazzled Backs Into the Playoffs",
+   "text": "Two straight losses, and {S12} is in anyway at 8–5, still first in all-play at 100–43 with the league's second-most points."
+  },
+  "2": {
+   "headline": "Doughboys Lock Up a Spot",
+   "text": "{S2} snapped a two-game skid and clinched at 8–5, helped by the league's lowest points against, 1,352.1."
+  },
+  "11": {
+   "headline": "Kazakhstan Completes the Climb",
+   "text": "{S11} was 4–4 after eight weeks. It has gone 4–1 since, and an 8–5 record is good enough for a playoff spot."
+  },
+  "5": {
+   "headline": "CeeDeez Wins, Gets Eliminated Anyway",
+   "text": "{S5} won by 23.26 and still can't get in at 6–7. Fourth in all-play at 89–54, and the worst luck rating in the league, −2.09."
+  },
+  "7": {
+   "headline": "Magnificent Started 3–0. Then This.",
+   "text": "{S7} opened 3–0 and has gone 3–7 since. Two straight losses, 6–7, eighth in points for, and the playoff door is shut."
+  },
+  "10": {
+   "headline": "Pink Pony's Season Is Over",
+   "text": "{S10} opened 0–3, never got above .500 and is out at 5–8, with the third-fewest points in the league, 1,244.5."
+  }
+ }
+}
