@@ -1,0 +1,159 @@
+{
+ "week": 14,
+ "hero": {
+  "winner": 11,
+  "loser": 2,
+  "big": "3.30",
+  "label": "Margin, fourth straight win"
+ },
+ "lead": {
+  "kicker": "Page one",
+  "headline": "Hubbard 39.5 Sets Up a Rematch",
+  "deck": "Kazakhstan won its fourth straight by 3.3, and gets the Doughboys again in round one.",
+  "paragraphs": [
+   "Chuba Hubbard scored 39.5 on a 20.7 projection, and KC Concepcion, claimed off waivers this week, added 16.9. {S11} was 4–4 after eight weeks and went 5–1 since.",
+   "{T2} got 13.6 from Christian McCaffrey on a 19.2 projection and 7.6 from Tee Higgins on 15.1. Now 8–6, losers of two of its last three."
+  ]
+ },
+ "sidebar": [
+  {
+   "style": "hi",
+   "kicker": "Strange but true",
+   "title": "One Receiver Beat Four Quarterbacks",
+   "viz": {
+    "type": "bars",
+    "rows": [
+     {
+      "label": "Jaxon Smith-Njigba",
+      "value": 42.1
+     },
+     {
+      "label": "Four starting QBs combined",
+      "value": 41.14,
+      "alt": true
+     }
+    ]
+   },
+   "text": "Jaxon Smith-Njigba scored 42.1, more than Caleb Williams, Joe Burrow, Matthew Stafford and Kirk Cousins combined. Stafford, at 5.04, was his own team's quarterback."
+  }
+ ],
+ "recaps": {
+  "11-2": {
+   "headline": "See Page One",
+   "text": "Caleb Williams 16.88. Brock Purdy 19.48 and Tetairoa McMillan 18.1 for Detroit."
+  },
+  "6-1": {
+   "headline": "IDK Edges Chimpanzini",
+   "text": "Chase Brown 21.0, Tre Tucker 19.7. Jordan Love 29.28 and Jonathan Taylor 23.5 for Chimpanzini."
+  },
+  "9-4": {
+   "headline": "Travis Rolls Again",
+   "text": "Jason Sanders 18.0, Christian Watson 16.8. Travis Kelce 23.0 led the Bruisers."
+  },
+  "8-12": {
+   "headline": "Allen Outduels Jameson Williams",
+   "text": "Josh Allen 35.14, Tony Pollard 24.8. Jameson Williams 31.5 and Amon-Ra St. Brown 25.2 for Bedazzled."
+  },
+  "10-5": {
+   "headline": "Drake London Lifts Pony",
+   "text": "London 26.6, Jared Goff 25.84. James Cook III 26.7 and Matthew Golden 25.4 for CeeDeez."
+  },
+  "7-3": {
+   "headline": "8D Drops Fourth Straight",
+   "text": "Ashton Jeanty 12.5, 49ers D/ST 11.0. Carnell Tate 23.2 and Josh Jacobs 18.1 for 8D."
+  }
+ },
+ "honor": {
+  "team": 2,
+  "big": "2.30",
+  "big_label": "pts left on bench",
+  "kicker": "Manager of the week",
+  "title": "Detroit Doughboys",
+  "text": "Second straight week with the honor. Fresh pickup Dylan Sampson scored 16.1 on an 8.6 projection, and Ladd McConkey added 18.0. Lost anyway."
+ },
+ "blotter": [
+  {
+   "team": 3,
+   "title": "Three Zero-Projection Starters, Again",
+   "text": "Trey McBride, Terry McLaurin, Jaxson Dart: 0.0. Bo Nix sat on 17.16."
+  },
+  {
+   "team": 5,
+   "title": "Started D'Andre Swift, Projected Zero",
+   "text": "Got 0.0. Juwan Johnson's 13.0 sat in a 13.5-point loss."
+  },
+  {
+   "team": 12,
+   "title": "Benched Justice Hill for Kyren Williams",
+   "text": "Hill scored 12.9 on the bench. Kyren got 3.5."
+  },
+  {
+   "team": 7,
+   "title": "Started Josh Downs Over DeMario Douglas",
+   "text": "Downs 3.7, Douglas 8.1 on the bench. Won anyway."
+  }
+ ],
+ "missing": [
+  {
+   "team": 12,
+   "player": "Bears D/ST",
+   "text": "-1.0 on a 12.2 projection."
+  },
+  {
+   "team": 8,
+   "player": "Bills D/ST",
+   "text": "-6.0 on a 4.0 projection."
+  },
+  {
+   "team": 11,
+   "player": "Brock Bowers",
+   "text": "8.5 on a 14.2 projection."
+  },
+  {
+   "team": 10,
+   "player": "AJ Barner",
+   "text": "2.0 on a 9.1 projection."
+  }
+ ],
+ "pecking_notes": {
+  "8": "First in all-play, 105–49.",
+  "12": "Three straight losses, still second.",
+  "11": "Four straight wins, now 9–5.",
+  "1": "Two straight losses, now 9–5.",
+  "2": "Rematch with Kazakhstan next week.",
+  "5": "Worst luck in the league: −2.27.",
+  "9": "Five straight wins, luckiest team.",
+  "7": "Finished 7–7, out.",
+  "4": "Ninth in all-play, 55–99.",
+  "10": "Two wins in the last three.",
+  "6": "Finished 5–9 with a bang.",
+  "3": "Season all-play: 14–140."
+ },
+ "forecast_blurbs": {
+  "1-12": "Playoff opener, Bedazzled by 1.0.",
+  "11-2": "Page one rematch, Kazakhstan by 4.5.",
+  "7-5": "For pride: CeeDeez by 13.0.",
+  "10-6": "Closest line of the week: 0.5.",
+  "4-3": "For pride: Bruisers by 21.0."
+ },
+ "upsets": {
+  "6-1": {
+   "headline": "Eliminated IDK Stuns Chimpanzini by 0.88",
+   "text": "{S6}, 4–9 and eliminated, dropped a season-high 137.46. {S1} started DeVonta Smith, projected for 16.5, and got 0.0 in a game lost by less than a point."
+  },
+  "9-4": {
+   "headline": "Travis Rolls by 40, Five Straight",
+   "text": "{S9} won its fifth straight by 40.66 behind Chris Olave's 27.6 at flex. {S4} started Dak Prescott and Malik Washington, both projected for zero, and fell to 3–11."
+  }
+ },
+ "breaking": {
+  "8": {
+   "headline": "Beefy Boys Lock Up a Bye",
+   "text": "{S8} finishes 10–4 with the league's most points, 1,791.12, and three straight wins. Round one is somebody else's problem."
+  },
+  "9": {
+   "headline": "Travis Grabs the Other Bye",
+   "text": "{S9} opened 1–2 and has gone 9–2 since, five straight wins to finish 10–4. The byes go to {S9} and {S8}; the other four play next week."
+  }
+ }
+}
