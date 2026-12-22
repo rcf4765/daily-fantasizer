@@ -23,7 +23,7 @@ ${step === 'email' ? '<input type="email" id="InputIdentityFlowValue" name="emai
 ${step === 'password' ? '<input type="password" id="InputPassword" name="password"><button id="BtnSubmit" type="submit">Log In</button>' : ''}
 ${step === 'code' ? '<input name="c" autocomplete="one-time-code" inputmode="numeric"><button id="BtnSubmit" type="submit">Continue</button>' : ''}
 ${step === 'done' ? '<script>parent.postMessage("ok","*")</script>' : ''}</form></body>`;
-let who = '';
+let who = '', profileHits = 0, leagueHits = 0;
 const body = async (req) => { let b = ''; for await (const c of req) b += c; return new URLSearchParams(b); };
 http.createServer(async (req, res) => {
   const step = req.url.split('/')[2], f = req.method === 'POST' ? await body(req) : null;
@@ -37,6 +37,8 @@ http.createServer((req, res) => {
   // what ESPN's own site asks (the sign-in job's browser now does the league lookup itself)
   if (req.url.startsWith('/apis/v2/fans/')) {
     if (!/espn_s2=/.test(req.headers.cookie || '')) { res.writeHead(401); return res.end('{}'); }
+    if (who.startsWith('down')) { res.writeHead(503); return res.end('{}'); }   // the fan profile is out for everyone
+    if (who.startsWith('flaky') && profileHits++ % 2 === 0) { res.writeHead(503); return res.end('{}'); }
     // like ESPN: the throwaway visitor id has no fan profile
     if (!decodeURIComponent(req.url).includes(ME)) { res.writeHead(404); return res.end('{}'); }
     res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -44,6 +46,8 @@ http.createServer((req, res) => {
   }
   if (req.url.startsWith('/apis/v3/games/ffl/')) {
     const id = req.url.match(/leagues\/(\d+)/)[1], names = { 4001: 'Office League', 4002: 'Family League' };
+    if (who.startsWith('flaky') && leagueHits++ % 2 === 0) { res.writeHead(503); return res.end('{}'); }
+    if (id === '4999') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ settings: { name: 'Strangers League' }, teams: [], members: [{ id: '{X}' }] })); }
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify({ settings: { name: names[id] }, teams: Array.from({ length: 10 }, (_, i) => ({ id: i + 1, name: 'T' + i, owners: i === 2 ? [ME] : ['{X}'] })),
       members: [{ id: ME, isLeagueManager: id === '4001' }, { id: '{X}' }] }));
@@ -142,6 +146,26 @@ console.log('Free-plan ESPN sign-in, end to end');
   await pg.fill('input[name=code]', '246810'); await pg.click('button[type=submit]');
   assert.ok(await until(pg, async () => pg.url().includes('/mine'))); ok('right code → My leagues');
   const j = await jobs.shift(); assert.equal(j.code, 0, j.out); assert.ok(!j.out.includes('246810')); ok('job log has no code');
+  await ctx.close();
+}
+const wipe = () => { for (const k of ['users', 'members']) gh.files.delete(`${k}/espn_${ME.replace(/[{}]/g, '')}.json`); };
+{
+  wipe();
+  const { ctx, pg } = await login('flaky@example.com', 'right');
+  assert.ok(await until(pg, async () => pg.url().includes('/mine')));
+  const t = await pg.textContent('body'), j = await jobs.shift();
+  assert.ok(t.includes('Office League') && t.includes('Family League'), j.out); ok('ESPN fails every other answer → both leagues still found');
+  await ctx.close();
+}
+{
+  wipe();
+  gh.write('index/leagues.json', JSON.stringify({ ...gh.json('index/leagues.json'), 'espn:4999:2026': 'strangers1' }));
+  const { ctx, pg } = await login('down@example.com', 'right');
+  assert.ok(await until(pg, async () => pg.url().includes('/mine')));
+  const t = await pg.textContent('body'), j = await jobs.shift();
+  assert.ok(t.includes('Office League') && t.includes('Family League'), j.out); ok('ESPN’s league list is down → leagues with a paper here are still found');
+  assert.ok(!t.includes('Strangers League')); ok('…and a league the account isn’t in is never added');
+  assert.ok(gh.json(`users/espn_${ME.replace(/[{}]/g, '')}.json`).espn_s2 && !gh.dump().includes(ANON.replace(/[{}]/g, ''))); ok('…under the account’s own id, not the throwaway one');
   await ctx.close();
 }
 {

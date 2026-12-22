@@ -25,7 +25,7 @@ const api = `${SITE}/api/build/login/${JOB}`;
 const H = { Authorization: `Bearer ${BUILD_TOKEN}`, 'Content-Type': 'application/json' };
 const decrypt = (sealed) => open({ ENC_KEY: LOGIN_KEY }, sealed);
 const mask = (v) => { if (process.env.GITHUB_ACTIONS) console.log(`::add-mask::${v}`); };
-const get = async () => (await fetch(api, { headers: H })).json();
+const get = async (q = '') => (await fetch(api + q, { headers: H })).json();
 const report = async (body) => { const r = await fetch(api, { method: 'POST', headers: H, body: JSON.stringify(body) }); return r.json().catch(() => ({})); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -62,8 +62,9 @@ try {
     mask(r.s2);
     // find the account's leagues from a signed-in browser (ESPN may answer a server with nothing)
     const d = new Date(), season = d.getUTCFullYear() - (d.getUTCMonth() < 2 ? 1 : 0);
+    const known = (await get('?known=1').catch(() => ({}))).known || [];   // leagues that already have a paper
     const found = await discoverLeagues(chromium, process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] } : {},
-      { s2: r.s2, swid: r.swid, swids: r.swids, season, startUrl: process.env.ESPN_API_MOCK || '' });
+      { s2: r.s2, swid: r.swid, swids: r.swids, known, season, startUrl: process.env.ESPN_API_MOCK || '' });
     trace.push(...found.notes);
     const swid = found.swid || r.swid;   // the account's own id, checked against ESPN (not the throwaway visitor one)
     mask(swid);

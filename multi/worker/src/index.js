@@ -365,7 +365,8 @@ async function route(req, env, ctx) {
     if (!j || j.status !== 'ok' || j.finished) return redirect(s ? '/mine' : '/login');
     await D.setTemp('jobs', j.id, { finished: 1 }, 15);
     const next = nextOk(cookie(req, 'fz_next'));
-    const headers = new Headers({ Location: next || `/mine?added=${j.added || 0}&found=${j.found || 0}` });
+    // no league found: My leagues says so and offers to add one (the front page would only bounce there without a word)
+    const headers = new Headers({ Location: (j.found && next) || `/mine?added=${j.added || 0}&found=${j.found || 0}` });
     headers.append('Set-Cookie', await startSession(env, j.uid, 'ESPN', s));
     headers.append('Set-Cookie', setCookie('fz_job', '', 0));
     if (next) headers.append('Set-Cookie', setCookie('fz_next', '', 0));
@@ -610,7 +611,13 @@ try{var v=(location.hash.match(/^#fzt=([^&]+)/)||[])[1]||sessionStorage.getItem(
       if (!j) return json({ error: 'gone' }, 410);
       if (method === 'GET') {
         if (j.code_enc) await D.setTemp('jobs', m[1], { code_enc: null }, 15);
-        return json({ status: j.status, code_enc: j.code_enc || null });
+        const out = { status: j.status, code_enc: j.code_enc || null };
+        if (url.searchParams.get('known')) {   // ESPN leagues with a paper here (the main one first), for the job to check the account against
+          const suffix = `:${espnSeason()}`, main = String(env.MAIN_LEAGUE || '').split(':')[1];
+          out.known = Object.keys(await D.index()).filter((k) => k.startsWith('espn:') && k.endsWith(suffix)).map((k) => k.split(':')[1])
+            .sort((a, b) => (b === main) - (a === main));
+        }
+        return json(out);
       }
       const b = await req.json();
       const st = ['starting', 'running', 'code', 'code_wrong', 'ok', 'error'].includes(b.status) ? b.status : 'error';
