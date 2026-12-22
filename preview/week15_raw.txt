@@ -1,0 +1,302 @@
+META|league=1196354715|season=2026|week=15|name=Men Fantasizing|latest=16|complete=0|regweeks=14|playoffteams=6
+SLOTS|QB:1,RB:2,WR:2,TE:1,D/ST:1,K:1,FLEX:1
+TEAMS
+1|Chimpanzini Bananini|FTP|Reza Jalali
+2|Detroit Doughboys|DDB|Ryan Schira
+3|8D|MIKe|Michael Demarco
+4|Big Boy Bruisers|BBb|Samuel Oster
+5|CeeDeez Nuts|TA|Tyler Adams
+6|I don’t know what I’m doing|IDK|Aaron Sluiter
+7|Michael's Magnificent Team|MMT|Michael Williams
+8|Big Beefy Boys|BBB|Nathan LaWarre
+9|Travis's Talented Team|TTT|Travis Mussell
+10|Pink Pony Football Club|PPC|Liz Piesz
+11|#1 Kazakhstan Fantasies Team|JST|John torry
+12|Big Bedazzled Balls|BBB|Aida Jalali
+SCHED
+1|11|139.36|3|98.6|HOME
+1|4|104.22|8|139.66|AWAY
+1|10|75.22|7|109.2|AWAY
+1|1|137.06|12|151.76|AWAY
+1|6|112.76|2|109.3|HOME
+1|5|111.24|9|155.96|AWAY
+2|3|94.6|8|115.12|AWAY
+2|7|133.08|11|94.62|HOME
+2|12|142.48|4|102.86|HOME
+2|2|124.28|10|68.22|HOME
+2|9|88.34|1|123.98|AWAY
+2|5|133.88|6|87.8|HOME
+3|7|123.06|3|89.8|HOME
+3|8|145.26|12|106.24|HOME
+3|11|117.88|2|161.28|AWAY
+3|4|124.52|9|102.38|HOME
+3|10|82.64|5|138.4|AWAY
+3|1|97.54|6|83.14|HOME
+4|3|63.9|12|145.9|AWAY
+4|2|148.42|7|79.98|HOME
+4|9|111.88|8|107.72|HOME
+4|5|137.14|11|161.28|AWAY
+4|6|132.88|4|90.72|HOME
+4|1|93.48|10|107.26|AWAY
+5|2|99.14|3|77.2|HOME
+5|12|124.7|9|111.86|HOME
+5|7|134.22|5|120.04|HOME
+5|8|164.2|6|104.6|HOME
+5|11|127.94|1|159.38|AWAY
+5|4|113.6|10|131.94|AWAY
+6|3|50|9|103|AWAY
+6|5|132.06|2|103.76|HOME
+6|6|101.1|12|101.28|AWAY
+6|1|130.84|7|109.18|HOME
+6|10|117.6|8|95.3|HOME
+6|4|56.12|11|84.1|AWAY
+7|5|76.82|3|92.4|AWAY
+7|9|111.1|6|83.5|HOME
+7|2|110.92|1|119.66|AWAY
+7|12|147.78|10|119.44|HOME
+7|7|124.4|4|87.68|HOME
+7|8|142.28|11|106.52|HOME
+8|3|89.5|6|52.6|HOME
+8|1|99.12|5|121.32|AWAY
+8|10|90.66|9|116.58|AWAY
+8|4|80.5|2|121|AWAY
+8|11|146.38|12|140.68|HOME
+8|8|154.16|7|94.78|HOME
+9|1|111.78|3|56.4|HOME
+9|6|66|10|74.2|AWAY
+9|5|156.5|4|106.4|HOME
+9|9|136.76|11|140.76|AWAY
+9|2|129.58|8|95.66|HOME
+9|12|141.94|7|90.82|HOME
+10|3|87|10|70.42|HOME
+10|4|117.38|1|178.8|AWAY
+10|11|104.02|6|109.34|AWAY
+10|8|187.14|5|98.88|HOME
+10|7|88.36|9|97.06|AWAY
+10|12|104.16|2|139.98|AWAY
+11|4|136|3|55.5|HOME
+11|10|104.26|11|113.54|AWAY
+11|1|110.42|8|102.96|HOME
+11|6|77.36|7|114.68|AWAY
+11|5|95.5|12|117.1|AWAY
+11|9|148.36|2|98.44|HOME
+12|3|76.6|11|168|AWAY
+12|8|115.14|4|108.14|HOME
+12|7|85.96|10|93.92|AWAY
+12|12|150.54|1|157.3|AWAY
+12|2|87.92|6|106.94|AWAY
+12|9|142|5|135.34|HOME
+13|8|102.98|3|88|HOME
+13|11|126.26|7|99.74|HOME
+13|4|85.52|12|81.24|HOME
+13|10|108.72|2|134.52|AWAY
+13|1|93.58|9|96.9|AWAY
+13|6|95.22|5|118.48|AWAY
+14|3|82.5|7|106.24|AWAY
+14|12|107.38|8|123.54|AWAY
+14|2|116.38|11|119.68|AWAY
+14|9|125.16|4|84.5|HOME
+14|5|100.94|10|114.44|AWAY
+14|6|137.46|1|136.58|HOME
+15|8|112.54|0|0|UNDECIDED
+15|1|112.8|12|115.28|AWAY
+15|11|133.54|2|139.98|AWAY
+15|9|133.78|0|0|UNDECIDED
+15|7|113.3|5|108.8|HOME
+15|10|58.98|6|85.3|AWAY
+15|4|82.34|3|98|AWAY
+16|8|0|12|0|UNDECIDED
+16|9|0|2|0|UNDECIDED
+16|11|0|1|0|UNDECIDED
+16|7|0|6|0|UNDECIDED
+16|5|0|3|0|UNDECIDED
+16|10|0|4|0|UNDECIDED
+ROSTERS
+#8
+Jahmyr Gibbs|RB|RB|30.2|22.9
+George Pickens|WR|WR|14|14.1
+Josh Allen|QB|QB|32.54|21.5
+Luther Burden III|WR|BE|21.2|12.4
+Jaylen Warren|RB|FLEX|4.9|15.6
+Kyle Monangai|RB|BE|12.9|9.6
+Deebo Samuel Sr.|WR|WR|9.5|14.3
+Stefon Diggs|WR|BE|12.4|11.2
+Tony Pollard|RB|RB|17.8|20
+Dalton Kincaid|TE|TE|1.6|7.8
+Bills D/ST|D/ST|D/ST|-1|5
+Cairo Santos|K|K|3|9.4
+Isiah Pacheco|RB|BE|0|0
+#1
+Jonathan Taylor|RB|RB|9.6|20.1
+DeVonta Smith|WR|BE|19.9|14.7
+Zay Flowers|WR|FLEX|10.4|14
+Bhayshul Tuten|RB|RB|13.9|14.7
+DJ Moore|WR|WR|29.3|13
+Parker Washington|WR|WR|8.3|13.6
+Isaiah Likely|TE|TE|4|12.5
+Vikings D/ST|D/ST|D/ST|3|4.9
+Ollie Gordon II|RB|BE|0|0
+Jordan Love|QB|QB|27.3|20.3
+Will Reichard|K|K|7|10.2
+Jakobi Meyers|WR|BE|0|9.3
+Sione Vaki|RB|BE|0|0
+#12
+Amon-Ra St. Brown|WR|WR|6.4|17.6
+Kenneth Walker III|RB|FLEX|24.8|22.6
+Kyren Williams|RB|RB|13.9|14.3
+Jameson Williams|WR|WR|13.8|12.2
+Bucky Irving|RB|BE|0|0
+Joe Burrow|QB|QB|16.18|21.9
+Patrick Mahomes|QB|BE|6.46|18.2
+Jake Bates|K|K|11|8.6
+Chig Okonkwo|TE|TE|1.9|9.2
+Emmett Johnson|RB|BE|1.9|6.1
+Justice Hill|RB|BE|13|8.1
+Sean Tucker|RB|RB|21.3|15.5
+Chiefs D/ST|D/ST|D/ST|6|8.3
+#11
+Puka Nacua|WR|IR|0|0
+Brock Bowers|TE|TE|20|13.4
+Derrick Henry|RB|BE|13.4|13.4
+Quinshon Judkins|RB|BE|0|0
+Rome Odunze|WR|WR|15.2|12.8
+DK Metcalf|WR|BE|12.7|11.5
+Caleb Williams|QB|QB|32.54|16.8
+Chuba Hubbard|RB|RB|26|22
+George Kittle|TE|FLEX|13.8|14.1
+Steelers D/ST|D/ST|D/ST|10|7.4
+Tyler Bass|K|K|9|9.5
+Denzel Boston|WR|BE|2.6|10.7
+Jacory Croskey-Merritt|RB|RB|1.4|13.6
+KC Concepcion|WR|WR|5.6|12.7
+#2
+Christian McCaffrey|RB|RB|28.2|21.4
+Jeremiyah Love|RB|BE|0|0
+Garrett Wilson|WR|WR|17.7|13.3
+Tetairoa McMillan|WR|BE|34.1|14.7
+Tee Higgins|WR|FLEX|21.6|15
+Harold Fannin Jr.|TE|TE|18.4|11.9
+Trevor Lawrence|QB|BE|0|0
+Brock Purdy|QB|QB|22.58|23
+Lions D/ST|D/ST|D/ST|19|6
+Dominic Zvada|K|K|0|0
+Ladd McConkey|WR|WR|4.3|12.8
+Josh Cameron|WR|BE|4.5|5
+Dylan Sampson|RB|RB|8.2|11.6
+#9
+Justin Jefferson|WR|WR|19.4|20.3
+Rashee Rice|WR|BE|2.7|9.6
+Chris Olave|WR|FLEX|19.4|14.7
+Javonte Williams|RB|BE|9.8|15.5
+Jayden Daniels|QB|QB|13.78|18.9
+Christian Watson|WR|WR|17.6|16.6
+RJ Harvey|RB|RB|11.7|12.1
+Rams D/ST|D/ST|D/ST|7|5.4
+Khalil Shakir|WR|BE|25|11.5
+Dalton Schultz|TE|BE|8.6|5.9
+Kyle Pitts Sr.|TE|TE|17.7|7.8
+Jonah Coleman|RB|RB|18.2|18.3
+Jason Sanders|K|K|9|13.2
+#7
+Jaxon Smith-Njigba|WR|FLEX|17.5|21.1
+Ashton Jeanty|RB|RB|22.5|15.1
+Matthew Stafford|QB|BE|15|15.6
+Tyler Warren|TE|TE|12.5|10.2
+Jaylen Waddle|WR|WR|10.4|9.2
+Rhamondre Stevenson|RB|RB|16.4|13.6
+Josh Downs|WR|WR|1.6|9.7
+DeMario Douglas|WR|BE|4.5|7.3
+49ers D/ST|D/ST|D/ST|8|8.9
+Tyler Allgeier|RB|BE|6.4|11.6
+Tucker Kraft|TE|BE|0|0
+Joey Slye|K|K|8|8.8
+Anthony Richardson Sr.|QB|QB|16.4|19.9
+#5
+James Cook III|RB|RB|11.5|17.8
+CeeDee Lamb|WR|WR|4.1|20.5
+Breece Hall|RB|BE|5.9|13.8
+Emeka Egbuka|WR|BE|4.1|11.9
+D'Andre Swift|RB|RB|16.5|14.2
+Mike Evans|WR|FLEX|15.6|14.4
+Matthew Golden|WR|WR|8.4|18
+Juwan Johnson|TE|BE|11.5|6.7
+Spencer Shrader|K|K|2|11.5
+Kirk Cousins|QB|BE|18.78|14.4
+T.J. Hockenson|TE|TE|15.2|11.7
+Bryce Young|QB|QB|30.5|17
+Buccaneers D/ST|D/ST|D/ST|5|7.8
+#10
+Drake London|WR|WR|0|15
+Malik Nabers|WR|WR|21.4|13.7
+Colston Loveland|TE|BE|0|0
+Drake Maye|QB|BE|0|0
+Jalen Coker|WR|FLEX|4.8|12.8
+Jared Goff|QB|QB|6.58|15
+Tank Dell|WR|BE|11.8|7.3
+Cameron Dicker|K|K|0|8.6
+Omarion Hampton|RB|RB|8.6|11.6
+Broncos D/ST|D/ST|D/ST|5|7.6
+Jordan Mason|RB|BE|3.8|9
+AJ Barner|TE|TE|8|8.2
+Woody Marks|RB|RB|4.6|9.1
+#6
+Chase Brown|RB|RB|11.1|15.4
+A.J. Brown|WR|BE|0|0
+Travis Etienne Jr.|RB|BE|14.4|12.7
+Sam LaPorta|TE|TE|6.3|9.5
+Ka'imi Fairbairn|K|K|6|10.3
+Seahawks D/ST|D/ST|D/ST|6|9.2
+Blake Corum|RB|RB|23.4|19.5
+Zach Charbonnet|RB|FLEX|7.7|19.8
+Romeo Doubs|WR|IR|5.7|9.4
+Tre Tucker|WR|WR|9.5|7.3
+Alvin Kamara|RB|BE|1.9|1.8
+C.J. Stroud|QB|QB|8.9|15.2
+Xavier Hutchinson|WR|WR|6.4|8.6
+#4
+Bijan Robinson|RB|RB|11.5|18.9
+Saquon Barkley|RB|RB|7.6|8.3
+Nico Collins|WR|WR|8.7|12.7
+Davante Adams|WR|BE|0|0
+Jalen Hurts|QB|BE|0|0
+Travis Kelce|TE|TE|11.2|11.6
+Dak Prescott|QB|QB|28.04|16.6
+Texans D/ST|D/ST|D/ST|6|6.1
+Aaron Jones Sr.|RB|FLEX|9.3|10.4
+Kenyon Sadiq|TE|BE|14.8|4.6
+Quentin Johnston|WR|BE|12.2|9.1
+Malik Washington|WR|WR|0|0
+Chris Boswell|K|K|0|0
+#3
+Ja'Marr Chase|WR|WR|27.1|21.5
+Trey McBride|TE|TE|13.1|15.2
+Josh Jacobs|RB|RB|17.5|17.7
+Cam Skattebo|RB|RB|19.2|9.9
+Terry McLaurin|WR|WR|0|0
+Carnell Tate|WR|FLEX|5.1|16.8
+Jaxson Dart|QB|QB|0|0
+Michael Wilson|WR|BE|0|0
+Bo Nix|QB|BE|21.04|18.9
+Jordan Addison|WR|BE|23.6|9.1
+Rachaad White|RB|BE|5.4|3.6
+Patriots D/ST|D/ST|D/ST|4|3.1
+Cam Little|K|K|12|9.7
+TX
+F|12|ADD:Chiefs D/ST,DROP:Bears D/ST
+F|7|ADD:Anthony Richardson Sr.,DROP:Xavier Worthy
+W|12|ADD:Sean Tucker,DROP:Courtland Sutton
+W|5|ADD:Bryce Young
+F|5|ADD:Buccaneers D/ST,DROP:Jaguars D/ST
+LOGOURLS
+1|https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/9174d9c0-8307-11f1-b80e-15498269b8f1
+2|https://g.espncdn.com/lm-static/logo-packs/core/StadiumFoods-ESPN/stadium-foods_doughnut.svg
+3|https://g.espncdn.com/lm-static/ffl/images/default_logos/20.svg
+4|https://g.espncdn.com/lm-static/logo-packs/core/TeamMascots-RobbHarskamp/Team_Mascots-02.svg
+5|https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/af8dc780-b61c-11f1-8e61-15b947311ad1
+6|https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-03.svg
+7|https://g.espncdn.com/lm-static/ffl/images/default_logos/11.svg
+8|https://g.espncdn.com/lm-static/ffl/images/default_logos/16.svg
+9|https://g.espncdn.com/lm-static/ffl/images/default_logos/4.svg
+10|https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/09393c30-8dbc-11f1-ba11-258ab190f341
+11|https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/d14c0430-96ab-11f1-9a0d-c9e90462e077
+12|https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/dc5ba930-9fce-11f1-9ea5-d574bdafef15
