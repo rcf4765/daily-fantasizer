@@ -242,7 +242,7 @@ function collect(){
   C.official=mk[0]||'';C.vol=(mk[1]||'').split('·').slice(0,2).join('·').trim();
   C.edition=ms[0]||'';C.format=ms[1]||'';C.price=ms[2]||'';
   C.week=(C.edition.match(/\d+/)||[''])[0];C.date=btn.getAttribute('data-date')||'';
-  C.breaking=qa(P,'.bn-i').map(function(b){var k=(b.className.match(/bn-(clinched|bye|eliminated)/)||[])[1]||'';return {id:crest(b),kind:k,st:T(q(b,'.bn-st')),h:T(q(b,'h3')),x:T(q(b,'p'))};});
+  C.breaking=qa(P,'.bn-i').map(function(b){var k=(b.className.match(/bn-(clinched|bye|eliminated|champion)/)||[])[1]||'';return {id:crest(b),kind:k,st:T(q(b,'.bn-st')),h:T(q(b,'h3')),x:T(q(b,'p'))};});
   C.tiles=qa(P,'.tiles .tile').map(function(t){return {k:T(q(t,'.tile-k')),v:T(q(t,'b')),s:T(q(t,'.tile-s'))};});
   // Roster Radar numbers (from each chart's label), by crest
   var RD={};qa(P,'#roster-radar .rd-card').forEach(function(c){var id=crest(q(c,'.rd-h')),lab=(q(c,'svg')||{getAttribute:function(){return'';}}).getAttribute('aria-label')||'';
@@ -277,12 +277,24 @@ function collect(){
         L=L.concat(stripChart(strips.map(function(s,i){return {name:sd[i]?T(q(sd[i],'.tname')):'',total:T(q(s,'.strip-n')),max:mx,
           segs:qa(s,'.seg').map(function(g){var t=g.getAttribute('title')||'',m=t.match(/^(.*?)\s+(-?[\d.]+)$/);return {n:m?(T(g)||m[1].split(' ').slice(-1)[0]):'',v:m?+m[2]:0};}).filter(function(g){return g.v>0;})};})));
         L.push(gap(4));}}
+    var lb=qa(lead,'.minibars > div').map(function(r){var v=T(r.querySelector('.num'));return {name:T(r.querySelector('span')),val:v,v:nums(v)[0]||0,alt:!!q(r,'.alt')};});
+    if(lb.length){L=L.concat(barRows(lb,Math.max.apply(null,lb.map(function(r){return r.v;}))||1));L.push(gap(4));}
     qa(lead,'p:not(.deck)').forEach(function(p,j){L=L.concat(para(T(p),{drop:j===0}));});L=L.concat(endStory());}
   // sidebar boxes with their bars
   qa(P,'.side-col .box').forEach(function(b){L.push(rule('double',6));L=L.concat(kick(T(q(b,'.kicker')))).concat(head(T(q(b,'h3')),11));L.push(gap(3));
     var rows=qa(b,'.minibars > div').map(function(r){var v=T(r.querySelector('.num'));return {name:T(r.querySelector('span')),val:v,v:nums(v)[0]||0,alt:!!q(r,'.alt')};});
     if(rows.length){L=L.concat(barRows(rows,Math.max.apply(null,rows.map(function(r){return r.v;}))||1));L.push(gap(3));}
     qa(b,'p').forEach(function(p){L=L.concat(para(T(p)));});L.push(gap(2));L.push(rule('double',6));L.push(gap(6));});
+  // playoff editions: Road to the Title (every bracket game, then the title odds)
+  var bk=document.getElementById('bracket');
+  if(bk){L=L.concat(secHead(T(q(bk,'.sec-head h2')),T(q(bk,'.sec-head .kicker'))));
+    var side=function(t){return {n:T(q(t,'.sd-n'))+' '+T(q(t,'b')),v:T(q(t,'em')),w:t.classList.contains('w'),x:t.classList.contains('x')};};
+    [['.bk-r .bk-g',0],['.bk-s .bk-g',1],['.bk-f .bk-g',2]].forEach(function(z){var gs=qa(bk,z[0]);if(!gs.length)return;
+      L=L.concat(kick(T(qa(bk,'.bk-hd')[z[1]])));
+      gs.forEach(function(g){qa(g,'.bk-t').map(side).forEach(function(s,i){L.push(agate(s.n,s.v,{f:s.w?'B':'R',kn:i===0}));});L.push(gap(4));});});
+    var od=qa(bk,'.to-r').map(function(r){var v=T(q(r,'b.num'));return {name:T(q(r,'.br-name')),val:v,v:nums(v)[0]||0};});
+    if(od.length){L=L.concat(kick(T(q(bk,'.to .kicker'))));L=L.concat(barRows(od,Math.max.apply(null,od.map(function(r){return r.v;}))||1));}
+    L=L.concat(endStory());}
   // the scoreboard, with bars
   var g=document.getElementById('games');
   if(g){var games=qa(g,'article.game'),avg=(T(q(g,'.gl-key'))||'').match(/average\s+([\d.]+)/i);avg=avg?+avg[1]:0;
@@ -384,7 +396,7 @@ function breaking(op,C,y){var B=C.breaking||[];if(!B.length)return y;var w=PW-2*
   var rows=[];for(var i=0;i<lay.length;i+=n)rows.push(lay.slice(i,i+n));
   var bodyH=rows.reduce(function(a,r){return a+Math.max.apply(null,r.map(function(l){return l.h;}))+8;},0),barH=16,top=y,H=barH+bodyH+6;
   rect(op,M,top-H,w,H,PAPER);box(op,M,top-H,w,H,1.4);rect(op,M,top-barH,w,barH,RED);
-  txt(op,'B',10,M+8,top-barH+4.6,'BREAKING NEWS',1.6,0,PAPER);var sk=up(enc('Playoff race · week '+C.week));txt(op,'R',6.4,PW-M-8-tw(sk,'R',6.4,0.6),top-barH+5,sk,0.6,0,PAPER);
+  txt(op,'B',10,M+8,top-barH+4.6,'BREAKING NEWS',1.6,0,PAPER);var sk=up(enc(T(q(document.getElementById('paper'),'.bn-bar small'))||'Playoff race · week '+C.week));txt(op,'R',6.4,PW-M-8-tw(sk,'R',6.4,0.6),top-barH+5,sk,0.6,0,PAPER);
   var yy=top-barH-6;rows.forEach(function(r){var rh=Math.max.apply(null,r.map(function(l){return l.h;}));
     r.forEach(function(l,ci){var x=M+8+ci*(cw+g),yt=yy;if(ci)vl(op,x-g/2,yt,yt-rh,0.3);
       if(!image(op,l.b.id,x,yt-ph,ph))silhouette(op,x+ph/2,yt-ph,ph);box(op,x-1,yt-ph-1,ph+2,ph+2,0.5);

@@ -303,7 +303,7 @@ def settle(N, short):
     adj = {t: round(score[t] + net[t], 2) for t in score}
     games_out = []
     for mt in sched:
-        if mt["wk"] != N:
+        if mt["wk"] != N or not mt["away"]:  # a playoff bye is not a game
             continue
         h, a = mt["home"], mt["away"]
         real = "h" if mt["hp"] > mt["ap"] else "a" if mt["ap"] > mt["hp"] else "t"
@@ -330,7 +330,7 @@ def standings(upto):
             weeks.append(k)
         net = {int(t): v for t, v in (R or {}).get("net", {}).items()}
         for mt in _load(f)[3]:
-            if mt["wk"] != k:
+            if mt["wk"] != k or not mt["away"]:  # a playoff bye is not a game
                 continue
             h, a, hp, ap = mt["home"], mt["away"], mt["hp"], mt["ap"]
             for t, x, y in ((h, hp, ap), (a, ap, hp)):

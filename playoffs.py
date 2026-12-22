@@ -177,6 +177,28 @@ def news(SCH, SD, W, teams):
 STAMP = {"clinched": "Clinched", "bye": "Clinched a bye", "eliminated": "Eliminated"}
 
 
+def wrap(rows, sub):
+    """The Breaking News box around finished rows (also used by postseason.py)."""
+    css = """<style>
+.bn{border:3px solid var(--rule);background:var(--sheet)}
+.bn-bar{display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;padding:6px 12px;font-family:var(--display);font-weight:900;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase}
+.bn-bar::before{content:"";width:10px;height:10px;border-radius:50%;background:#fff;animation:bn-blink 1.2s steps(2,start) infinite}
+@keyframes bn-blink{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.bn-bar::before{animation:none}}
+.bn-bar small{margin-left:auto;font-family:var(--mono);font-size:.66rem;font-weight:400;letter-spacing:.1em}
+.bn-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.bn-i{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-top:1px solid var(--line)}
+.bn-i h3{font-size:1.45rem;text-transform:uppercase;margin:4px 0 4px}
+.bn-i p{font-size:.95rem}
+.bn-st{font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border:1.5px solid currentColor}
+.bn-clinched .bn-st,.bn-bye .bn-st{color:var(--blue)}
+.bn-eliminated .bn-st{color:var(--red)}
+@media (max-width:760px){.bn-bar{font-size:1.1rem}.bn-bar small{display:none}.bn-i{padding:10px 12px}.bn-i h3{font-size:1.25rem}}
+</style>"""
+    return (f'<section class="bn" id="breaking" aria-label="Breaking news">{css}<div class="bn-bar">Breaking news'
+             f'<small>{sub}</small></div><div class="bn-list">{"".join(rows)}</div></section>')
+
+
 def section(SCH, SD, W, teams, SHORT, lg, esc, copy=None, fill=lambda s: s):
     """Returns (html, items, missing): the Breaking News box ("" when there is no news), the items for the printed
     paper [(team, kind, headline, text)] and the team ids that had no hand-written copy."""
@@ -210,25 +232,7 @@ def section(SCH, SD, W, teams, SHORT, lg, esc, copy=None, fill=lambda s: s):
         plain.append((t, kind, h, re.sub(r"\{[TS](\d+)\}", lambda m: SHORT[int(m.group(1))], x)))
         rows.append(f'<article class="bn-i bn-{kind}">{lg(t, "lg-md")}<div><span class="bn-st">{esc(STAMP[kind])}</span>'
                     f'<h3>{esc(h)}</h3><p>{fill(esc(x))}</p></div></article>')
-    css = """<style>
-.bn{border:3px solid var(--rule);background:var(--sheet)}
-.bn-bar{display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;padding:6px 12px;font-family:var(--display);font-weight:900;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase}
-.bn-bar::before{content:"";width:10px;height:10px;border-radius:50%;background:#fff;animation:bn-blink 1.2s steps(2,start) infinite}
-@keyframes bn-blink{to{visibility:hidden}}
-@media (prefers-reduced-motion:reduce){.bn-bar::before{animation:none}}
-.bn-bar small{margin-left:auto;font-family:var(--mono);font-size:.66rem;font-weight:400;letter-spacing:.1em}
-.bn-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.bn-i{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-top:1px solid var(--line)}
-.bn-i h3{font-size:1.45rem;text-transform:uppercase;margin:4px 0 4px}
-.bn-i p{font-size:.95rem}
-.bn-st{font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border:1.5px solid currentColor}
-.bn-clinched .bn-st,.bn-bye .bn-st{color:var(--blue)}
-.bn-eliminated .bn-st{color:var(--red)}
-@media (max-width:760px){.bn-bar{font-size:1.1rem}.bn-bar small{display:none}.bn-i{padding:10px 12px}.bn-i h3{font-size:1.25rem}}
-</style>"""
-    html_ = (f'<section class="bn" id="breaking" aria-label="Breaking news">{css}<div class="bn-bar">Breaking news'
-             f'<small>Playoff race · week {W}</small></div><div class="bn-list">{"".join(rows)}</div></section>')
-    return html_, plain, missing
+    return wrap(rows, f"Playoff race · week {W}"), plain, missing
 
 
 LAUNCH = (2026, 11)  # season, week the box started: that edition also lists teams decided earlier (user, 2026-11-24)

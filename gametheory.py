@@ -51,6 +51,8 @@ def season(W):
             if g["wk"] == k and g["away"]:
                 sc[g["home"]], sc[g["away"]] = g["hp"], g["ap"]
                 opp[g["home"]], opp[g["away"]] = g["away"], g["home"]
+            elif g["wk"] == k and g["hp"]:
+                sc[g["home"]] = g["hp"]  # playoff bye: a score, no opponent
         S[k] = dict(score=sc, opp=opp, ros=ros, tx=tx, teams=teams)
     return S
 
@@ -64,7 +66,7 @@ def leverage(S, W, NS=20000, seed=7, me=None):
     lmean = st.mean(allw)
     mu = {t: (sum(S[k]["score"][t] for k in wk) + 3 * lmean) / (W + 3) for t in teams}
     sig = st.pstdev([S[k]["score"][t] - st.mean(S[j]["score"][t] for j in wk) for k in wk for t in teams])
-    w0 = {t: sum(S[k]["score"][t] > S[k]["score"][S[k]["opp"][t]] for k in wk) for t in teams}
+    w0 = {t: sum(S[k]["score"][t] > S[k]["score"].get(S[k]["opp"].get(t), float("inf")) for k in wk) for t in teams}
     pf0 = {t: sum(S[k]["score"][t] for k in wk) for t in teams}
     left = [(g["wk"], g["home"], g["away"]) for g in SCH["games"] if W < g["wk"] <= REG]
     mine = {w: (a if h == ME else h) for w, h, a in left if ME in (h, a)}

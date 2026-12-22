@@ -19,7 +19,7 @@ update RUNBOOK.md, the fantasizer-edition skill and the scheduled task).
 import re
 import sys
 
-OPTIONAL = {"announcements", "trades", "  trades", "forecast", "matchup", "block:hero", "block:breaking", "breaking"}  # breaking: only in weeks a team clinches or is eliminated
+OPTIONAL = {"announcements", "trades", "  trades", "forecast", "matchup", "block:hero", "block:breaking", "breaking", "bracket", "block:side"}  # bracket: Road to the Title, playoff editions only (postseason.py); block:side is part of the hero score box; breaking: only in weeks a team clinches or is eliminated
 PANES = ["paper", "league", "player-stats", "proposals", "betting"]  # Betting added 2026-10-27
 # fixed blocks of the paper that have no id, found by class
 BLOCKS = [("hero", r'class="hero[" ]'), ("lead", r'class="lead[" ]'),

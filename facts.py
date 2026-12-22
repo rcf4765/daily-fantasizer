@@ -83,12 +83,16 @@ def main(path):
     played = [g for g in sched if g["wk"] <= W and g["away"]]
 
     # ---- season records computed from the schedule (not ESPN's live record) ----
-    rec = {t: dict(w=0, l=0, t=0, pf=0.0, pa=0.0, results=[], weekly={}) for t in teams}
+    rec = {t: dict(w=0, l=0, t=0, pf=0.0, pa=0.0, results=[], weekly={}, gweeks=[]) for t in teams}
     for g in sorted(played, key=lambda g: g["wk"]):
         for me, op, mp, opp in ((g["home"], g["away"], g["hp"], g["ap"]), (g["away"], g["home"], g["ap"], g["hp"])):
-            r = rec[me]; r["pf"] += mp; r["pa"] += opp; r["weekly"][g["wk"]] = mp
+            r = rec[me]; r["pf"] += mp; r["pa"] += opp; r["weekly"][g["wk"]] = mp; r["gweeks"].append(g["wk"])
             res = "W" if mp > opp else "L" if mp < opp else "T"
             r[{"W": "w", "L": "l", "T": "t"}[res]] += 1; r["results"].append(res)
+    # A team on a playoff bye still sets a lineup and scores: the points count (heat map, averages, all-play), there is just no result.
+    for g in sched:
+        if g["wk"] <= W and not g["away"] and g["hp"]:
+            rec[g["home"]]["pf"] += g["hp"]; rec[g["home"]]["weekly"][g["wk"]] = g["hp"]
     for r in rec.values():
         r["pf"], r["pa"] = round(r["pf"], 2), round(r["pa"], 2)
         last = r["results"][-1]; n = 0
@@ -99,10 +103,13 @@ def main(path):
 
     weeks = sorted({g["wk"] for g in played})
     nteams = len(teams)
-    allplay = defaultdict(int)
+    allplay, allplay_g = defaultdict(int), defaultdict(int)  # allplay_g: only weeks with a real game (what luck compares against)
     for wk in weeks:
         s = {t: rec[t]["weekly"][wk] for t in teams if wk in rec[t]["weekly"]}
-        for t in s: allplay[t] += sum(s[t] > s[o] for o in s if o != t)
+        for t in s:
+            n = sum(s[t] > s[o] for o in s if o != t)
+            allplay[t] += n
+            if wk in rec[t]["gweeks"]: allplay_g[t] += n
     ap_games = len(weeks) * (nteams - 1)
 
     # ---- this week ----
@@ -138,11 +145,15 @@ def main(path):
     try: LGc = json.load(open("league.json"))
     except (OSError, ValueError): LGc = {}
     UP_TOP, UP_GAP, HB = LGc.get("upset_top_n", 4), LGc.get("upset_win_gap", 2), LGc.get("heartbreaker_margin", 2)
-    pre = {t: dict(w=sum(1 for wk, r in zip(sorted(rec[t]["weekly"]), rec[t]["results"]) if wk < W and r == "W"),
-                   l=sum(1 for wk, r in zip(sorted(rec[t]["weekly"]), rec[t]["results"]) if wk < W and r == "L"),
-                   t=sum(1 for wk, r in zip(sorted(rec[t]["weekly"]), rec[t]["results"]) if wk < W and r == "T"),
+    pre = {t: dict(w=sum(1 for wk, r in zip(rec[t]["gweeks"], rec[t]["results"]) if wk < W and r == "W"),
+                   l=sum(1 for wk, r in zip(rec[t]["gweeks"], rec[t]["results"]) if wk < W and r == "L"),
+                   t=sum(1 for wk, r in zip(rec[t]["gweeks"], rec[t]["results"]) if wk < W and r == "T"),
                    pf=sum(v for wk, v in rec[t]["weekly"].items() if wk < W)) for t in teams}
     pre_rank = {t: i + 1 for i, t in enumerate(sorted(teams, key=lambda t: (-pre[t]["w"], -pre[t]["pf"])))}
+    # Playoff edition (postseason.py; user, 2026-12-22): after the regular season only bracket games make the biggest news
+    import postseason as _post
+    PO = _post.state(sched, W, int(meta["regweeks"]), int(meta["playoffteams"])) if LGc.get("playoff_paper") and meta.get("regweeks") and meta.get("playoffteams") else None
+    po_games = {frozenset((x["a"], x["b"])) for x in PO["this"]["games"]} if PO and PO["this"] else set()
     upsets = []
     bo_game = max((g for g in games if not g["tie"]), key=lambda g: g["margin"], default=None)  # biggest margin (user, 2026-10-19)
     for g in games:
@@ -152,7 +163,10 @@ def main(path):
         is_up = W > 1 and gap > 0 and (pre_rank[l_] <= UP_TOP or gap >= UP_GAP)
         is_hb = g["margin"] < HB
         is_bo = g is bo_game
-        if not (is_up or is_hb or is_bo): continue
+        if po_games:
+            if frozenset((w_, l_)) not in po_games: continue
+            is_up, is_bo = PO["seed"][w_] > PO["seed"][l_], False
+        if not (is_up or is_hb or is_bo or po_games): continue
         benched = sorted(TF[l_]["should_have_started"], key=lambda x: -x[2])
         upsets.append(dict(winner=w_, loser=l_, ws=g["ws"], ls=g["ls"], margin=g["margin"], upset=is_up, heartbreaker=is_hb, blowout=is_bo,
                            win_gap=gap, w_pre=pre[w_], l_pre=pre[l_], w_rank_pre=pre_rank[w_], l_rank_pre=pre_rank[l_],
@@ -161,6 +175,7 @@ def main(path):
                            w_now=f"{rec[w_]['w']}-{rec[w_]['l']}", l_now=f"{rec[l_]['w']}-{rec[l_]['l']}", l_streak=rec[l_]["streak"]))
     # banner order: upset + heartbreaker, upsets (bigger win gap first), heartbreakers (closest first), then the blowout
     upsets.sort(key=lambda u: (not (u["upset"] and u["heartbreaker"]), not u["upset"], not u["heartbreaker"], -u["win_gap"], u["margin"]))
+    if po_games: upsets.sort(key=lambda u: u["margin"])  # closest playoff game is the banner
 
     starters = [(t, p) for t, r in rosters.items() for p in r if p["slot"] not in ("BE", "IR")]
     benchp = [(t, p) for t, r in rosters.items() for p in r if p["slot"] == "BE"]
@@ -178,9 +193,9 @@ def main(path):
         all_play_week={t: sum(wk_scores[t] > wk_scores[o] for o in wk_scores if o != t) for t in wk_scores},
         season_high=[x for x in allscores if x[0] == allscores[0][0]], season_low=[x for x in allscores if x[0] == allscores[-1][0]],
     )
-    season = {t: dict(**{k: v for k, v in rec[t].items() if k != "results"}, results="".join(rec[t]["results"]),
+    season = {t: dict(**{k: v for k, v in rec[t].items() if k not in ("results", "gweeks")}, results="".join(rec[t]["results"]),
                       allplay=f"{allplay[t]}-{ap_games - allplay[t]}", allplay_w=allplay[t],
-                      expected_wins=round(allplay[t] / (nteams - 1), 2), luck=round(rec[t]["w"] - allplay[t] / (nteams - 1), 2),
+                      expected_wins=round(allplay_g[t] / (nteams - 1), 2), luck=round(rec[t]["w"] - allplay_g[t] / (nteams - 1), 2),
                       avg=round(rec[t]["pf"] / len(rec[t]["weekly"]), 1)) for t in teams}
     ranking = sorted(teams, key=lambda t: (-allplay[t], -rec[t]["pf"]))
     nxt = []
@@ -196,7 +211,7 @@ def main(path):
         t_["verified"] = all(m.split(":")[1] in names for m in t_["moves"] if m.startswith("ADD:"))
 
     F = dict(meta=meta, slots=slots, week=W, teams={t: dict(**teams[t], logo_url=logo_urls.get(t)) for t in teams},
-             this_week=TF, games=games, upsets=upsets, league=league, season=season, ranking=ranking, next_week=nxt, transactions=tx)
+             this_week=TF, games=games, upsets=upsets, playoffs=PO, league=league, season=season, ranking=ranking, next_week=nxt, transactions=tx)
     base = path.replace("_raw.txt", "")
     json.dump(F, open(base + "_facts.json", "w"), indent=1, default=str)
 
@@ -216,6 +231,10 @@ def main(path):
         md.append(f"- {tags}: {N(u['winner'])} (#{u['w_rank_pre']}, {u['w_pre']['w']}-{u['w_pre']['l']} going in, now {u['w_now']}) {u['ws']} def. "
                   f"{N(u['loser'])} (#{u['l_rank_pre']}, {u['l_pre']['w']}-{u['l_pre']['l']} going in, now {u['l_now']}, streak {u['l_streak']}) {u['ls']}, margin {u['margin']}; "
                   f"loser left {u['l_left_on_bench']} on bench (best {u['l_optimal']}{', WOULD HAVE WON' if u['loser_optimal_would_win'] else ''}){star}")
+    if PO:
+        md.append("\n## Playoffs (seeds: " + ", ".join(f"{s} {N(t)}" for t, s in sorted(PO["seed"].items(), key=lambda x: x[1])) + ")")
+        for r in PO["rounds"]:
+            md.append(f"- {r['name']} wk {r['wk']}: " + ("; ".join(f"{N(x['a'])} {x['sa']} vs {N(x['b'])} {x['sb']}" + (f" -> {N(x['win'])} advances" if x['win'] else "") for x in r["games"]) or "to be decided") + (f"; byes {', '.join(N(t) for t in r['byes'])}" if r["byes"] else ""))
     md.append("\n## Teams this week")
     for t in sorted(TF, key=lambda t: -TF[t]["week_pts"]):
         x, s = TF[t], season[t]
