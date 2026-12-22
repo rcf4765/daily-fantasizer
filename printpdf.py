@@ -289,12 +289,24 @@ function collect(){
   var bk=document.getElementById('bracket');
   if(bk){L=L.concat(secHead(T(q(bk,'.sec-head h2')),T(q(bk,'.sec-head .kicker'))));
     var side=function(t){return {n:T(q(t,'.sd-n'))+' '+T(q(t,'b')),v:T(q(t,'em')),w:t.classList.contains('w'),x:t.classList.contains('x')};};
-    [['.bk-r .bk-g',0],['.bk-s .bk-g',1],['.bk-f .bk-g',2]].forEach(function(z){var gs=qa(bk,z[0]);if(!gs.length)return;
+    [['.bk-r .bk-g',0],['.bk-s .bk-g',1],['.bk-f .bk-g',2]].forEach(function(z){var gs=qa(bk,z[0]).filter(function(g){return !g.classList.contains('next');});if(!gs.length)return;
       L=L.concat(kick(T(qa(bk,'.bk-hd')[z[1]])));
       gs.forEach(function(g){qa(g,'.bk-t').map(side).forEach(function(s,i){L.push(agate(s.n,s.v,{f:s.w?'B':'R',kn:i===0}));});L.push(gap(4));});});
     var od=qa(bk,'.to-r').map(function(r){var v=T(q(r,'b.num'));return {name:T(q(r,'.br-name')),val:v,v:nums(v)[0]||0};});
     if(od.length){L=L.concat(kick(T(q(bk,'.to .kicker'))));L=L.concat(barRows(od,Math.max.apply(null,od.map(function(r){return r.v;}))||1));}
     L=L.concat(endStory());}
+  // playoff editions: How It's Shaking Out (the rest of the league, in order)
+  var so=document.getElementById('shakeout');
+  if(so){var nf=document.getElementById('forecast');
+    if(nf&&qa(nf,'.fc').length){L=L.concat(secHead(T(q(nf,'.sec-head h2')),T(q(nf,'.sec-head .kicker'))));
+      qa(nf,'.fc').forEach(function(c){var t=qa(c,'.fc-vs b').map(T),sp=qa(c,'.fc-split .num').map(function(e){return nums(T(e))[0]||0;});
+        L=L.concat(head(t.join(' vs. '),10));L.push(gap(2));L.push(splitBar(t[0]||'',t[1]||'',sp[0],sp[1]));var p=T(q(c,'p'));if(p)L=L.concat(para(p,{f:'I',z:7.4,l:8.8,ind:0,al:'l'}));L.push(gap(4));});
+      L=L.concat(endStory());}
+    var SO=secHead(T(q(so,'.sec-head h2')),T(q(so,'.sec-head .kicker')));
+    qa(so,'.rl > *').forEach(function(r){if(r.classList.contains('po-sub')){SO.push(gap(3));SO=SO.concat(kick(T(r)));return;}
+      SO.push(agate(T(q(r,'.rl-n'))+'. '+T(q(r,'.rl-t b')),T(q(r,'.rl-w')),{f:'B',kn:true}));
+      SO=SO.concat(para(T(q(r,'.rl-t small'))+(T(q(r,'.rl-x'))?'. '+T(q(r,'.rl-x')).replace(/^Next\s*/,'Next: ')+'.':'.'),{f:'I',z:7.4,l:9,ind:0,al:'l'}));});
+    L=L.concat(SO).concat(endStory());}
   // the scoreboard, with bars
   var g=document.getElementById('games');
   if(g){var games=qa(g,'article.game'),avg=(T(q(g,'.gl-key'))||'').match(/average\s+([\d.]+)/i);avg=avg?+avg[1]:0;
@@ -337,7 +349,7 @@ function collect(){
       L=L.concat(endStory());}}
   // forecast: split bars
   var fc=document.getElementById('forecast');
-  if(fc&&qa(fc,'.fc').length){L=L.concat(secHead(T(q(fc,'.sec-head h2')),T(q(fc,'.sec-head .kicker'))));
+  if(fc&&!so&&qa(fc,'.fc').length){L=L.concat(secHead(T(q(fc,'.sec-head h2')),T(q(fc,'.sec-head .kicker'))));
     qa(fc,'.fc').forEach(function(c){var t=qa(c,'.fc-vs b').map(T),sp=qa(c,'.fc-split .num').map(function(e){return nums(T(e))[0]||0;}),od=T(q(c,'.odds span'));
       L.push(agate((t[0]||'')+' '+T(q(c,'.fc-vs em'))+' vs. '+(t[1]||''),od,{f:'B',fr:'I',kn:true}));
       if(sp.length>1)L.push(splitBar(t[0]||'',t[1]||'',sp[0],sp[1]));

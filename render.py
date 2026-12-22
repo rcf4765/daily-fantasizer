@@ -32,8 +32,9 @@ win = {g_["winner"] for g_ in games if not g_["tie"]}
 PO = F.get("playoffs")  # None in the regular season; JSON turned the ids into strings
 if PO:
     for _k in ("seed", "out", "wins"): PO[_k] = {int(a): b for a, b in PO[_k].items()}
+if PO:  # the playoff paper has no sidebar, Manager of the Week, Missing Persons or recaps, so their copy is optional
+    for _k, _v in dict(sidebar=[], missing=[], recaps={}, honor=dict(team=PO["alive"][0], big="", big_label="", kicker="", title="", text="")).items(): C.setdefault(_k, _v)
 PO_G = {frozenset((x["a"], x["b"])) for x in (PO["this"]["games"] if PO and PO["this"] else [])}
-PO_NX = {frozenset((x["a"], x["b"])) for x in (PO["next"]["games"] if PO and PO["next"] else [])}
 
 # ---------- stat tiles ----------
 tp = L["top_player"]; perfect = sorted(t for t in TF if TF[t]["left_on_bench"] == 0)
@@ -79,6 +80,7 @@ for u in UPS:
     if u["loser_optimal_would_win"]: salt.append(f'Best lineup ({u["l_optimal"]:.2f}) would have won')
     if u["l_benched_star"] and u["l_benched_star"][2] > 0: salt.append(f'Benched {u["l_benched_star"][0]}: {g(u["l_benched_star"][2])}')
     if u["l_streak"][0] == "L" and int(u["l_streak"][1:]) >= 2: salt.append(f'{u["l_streak"][1:]} straight losses')
+    if PO: salt = [x for x in salt if x.startswith("Benched") or x.startswith("Best lineup")][:2]  # fewer numbers in the playoff paper
     lead_u = not ucards  # the first game is the page-one banner: full width, giant headline and crests
     cls = " both" if u["upset"] and u["heartbreaker"] else " hb" if u["heartbreaker"] else " bo" if u.get("blowout") and not u["upset"] else ""
     cs = "lg-xl" if lead_u else "lg-lg"
@@ -192,12 +194,8 @@ poskings = ""
 
 # ---------- games ----------
 game_cards = []
-_pride = False
-for g_ in sorted(games, key=lambda g_: (bool(PO_G) and frozenset((g_["winner"], g_["loser"])) not in PO_G, g_["margin"])):
+for g_ in sorted(games, key=lambda g_: g_["margin"]):
     w, l = g_["winner"], g_["loser"]
-    if PO_G:
-        if not game_cards: game_cards.append(f'<div class="po-sub">{PO["this"]["name"]}{"s" if len(PO_G) > 1 else ""}</div>')
-        if not _pride and frozenset((w, l)) not in PO_G: _pride = True; game_cards.append('<div class="po-sub pride">Playing for pride</div>')
     rc = key(w, l, C["recaps"]) or {"headline": "", "text": ""}
     gm = max(TF[w]["optimal"], TF[l]["optimal"], g_["ws"])
     def lane(t, s):
@@ -426,7 +424,7 @@ def starter(t, name):
         if n == name: return pr, pts
     raise SystemExit(f"Missing person {name} is not a starter for team {t}")
 mp_rows = [(m, *starter(m["team"], m["player"])) for m in C["missing"]]
-mmx = max(max(p, a) for _, p, a in mp_rows) * 1.03
+mmx = max(max(p, a) for _, p, a in mp_rows or [(0, 1, 1)]) * 1.03
 missing = "".join(f'''<div class="poster"><div class="poster-top"><span class="kicker">Missing</span>{lg(m["team"], "lg-sm")}</div>
 <h3>{esc(m["player"])}</h3>
 <div class="pa"><span class="pa-l">Proj</span><span class="pa-t"><span class="pa-b proj" style="width:{p/mmx*100:.1f}%"></span></span><span class="num">{p:.1f}</span>
@@ -508,18 +506,15 @@ if TB and len(TB["teams_reporting"]) >= LG.get("trade_block_min_teams", NT):
 
 # ---------- forecast ----------
 fc = []
-for n in sorted(F["next_week"], key=lambda n: bool(PO_NX) and frozenset((n["home"], n["away"])) not in PO_NX):
-    _isp = frozenset((n["home"], n["away"])) in PO_NX
-    if PO_NX and not fc: fc.append(f'<div class="po-sub">{PO["next"]["name"]}{"s" if len(PO_NX) > 1 else ""}</div>')
-    if PO_NX and not _isp and not any("pride" in x for x in fc): fc.append('<div class="po-sub pride">Playing for pride</div>')
+for n in F["next_week"]:
     fav, dog = n["fav"], n["dog"]
     pf = SEA[fav]["avg"] / (SEA[fav]["avg"] + SEA[dog]["avg"]) * 100
-    fc.append(f'''<div class="fc{" po" if _isp else ""}"><div class="fc-vs"><span>{lg(fav, "lg-md")}<b>{esc(SHORT[fav])}</b></span><em class="num">{("−" + g(n["spread"])) if n["spread"] else "Pick&#39;em"}</em><span class="dog"><b>{esc(SHORT[dog])}</b>{lg(dog, "lg-md")}</span></div>
+    fc.append(f'''<div class="fc"><div class="fc-vs"><span>{lg(fav, "lg-md")}<b>{esc(SHORT[fav])}</b></span><em class="num">{("−" + g(n["spread"])) if n["spread"] else "Pick&#39;em"}</em><span class="dog"><b>{esc(SHORT[dog])}</b>{lg(dog, "lg-md")}</span></div>
 <div class="fc-split"><span style="width:{pf:.1f}%"><i class="num">{SEA[fav]["avg"]:.1f}</i></span><span><i class="num">{SEA[dog]["avg"]:.1f}</i></span></div>
 <div class="odds num"><span>O/U {g(n["ou"])}</span><span>season avg per week</span></div>
 <p>{fill(key(n["home"], n["away"], C.get("forecast_blurbs", {})) or "")}</p></div>''')
 forecast = (f'<section class="sec" id="forecast"><div class="sec-head"><h2>Week {W+1} Forecast</h2><span class="kicker">Spreads from season averages. For arguing, not betting.</span></div>'
-            f'<div class="forecast{" pof" if PO_NX else ""}">{"".join(fc)}</div></section>') if fc else ""
+            f'<div class="forecast">{"".join(fc)}</div></section>') if fc else ""
 
 # Player Stats tab (players.py, data from fetch_players.py); empty if data/players is missing
 import players as _players
@@ -529,16 +524,13 @@ lu_html = _players.LU_BLOCK or "<!--LU--><!--/LU-->"  # Optimal Lineup, shown in
 # Roster Radar (strength.py): lineup-slot strength per team, season so far vs. rest of season
 import strength as _strength
 strength_html = _strength.build(LG["short_names"], W)
-if PO and PO["alive"] and PO_NX: strength_html = _post.radar(strength_html, PO["alive"])
 
 # Matchup of the Week (paper), Manager Report Card, One-Man Show, Trade Matchmaker (League & Teams): teams.py
 import teams as _teams
 
 import printpdf as _printpdf  # Print button at the bottom of the paper (user, 2026-11-10)
 _recs = {t: rec_s(SEA[t]) for t in SEA}
-_mF = dict(F, next_week=[n for n in F["next_week"] if frozenset((n["home"], n["away"])) in PO_NX], by_proj=True) if PO_NX else F  # playoff weeks: a bracket game
-matchup_html = _teams.matchup(LG["short_names"], W, _mF, {t: f"No. {s} seed" for t, s in PO["seed"].items()} if PO_NX else _recs) if os.path.exists("data/players/meta.json") else ""
-if PO_NX: matchup_html = matchup_html.replace("the closest spread on the board", "the closer " + PO["next"]["name"].lower() if len(PO_NX) > 1 else "the title game")
+matchup_html = _teams.matchup(LG["short_names"], W, F, _recs) if os.path.exists("data/players/meta.json") and not PO else ""
 report_html = _teams.report_card(LG["short_names"], W) if os.path.exists("data/players/meta.json") else ""
 oneman_html = _teams.one_man(LG["short_names"], W)
 race_html = _teams.race(LG["short_names"], W)
@@ -546,7 +538,10 @@ matchmaker_html = _teams.matchmaker(LG["short_names"], W) if os.path.exists("dat
 
 out = open("template.html", encoding="utf-8").read()
 if PO:  # playoff edition: the bracket sits between Breaking News and the stat tiles; nothing outside the paper tab moves
-    out = out.replace("<!--BREAKING-->", "<!--BREAKING-->\n\n" + bracket_html, 1).replace("Week {{WEEK}} · closest first", "Week {{WEEK}} · playoffs first", 1)
+    out = out.replace("<!--BREAKING-->", "<!--BREAKING-->\n\n" + bracket_html, 1)
+    out = _post.trim(out)
+    forecast = _post.ahead(PO, W, _pgame, SHORT, lg, C.get("forecast_blurbs", {}), fill)
+    out = out.replace("<!--SHAKEOUT-->", _post.rest(PO, _load(f"data/week{W}_raw.txt")[3], W, SHORT, lg), 1)
 if LG["league_name"].lower().endswith(" league"):   # "Office League", not "Office League league"
     out = out.replace("the {{LEAGUE_NAME}} league", "the {{LEAGUE_NAME}}")
 for k, v in {"<!--PLAYERSTATS-->": ps_html, "<!--LU--><!--/LU-->": lu_html, "/*LOGOS*/": "\n".join(f".lg-{t}{{background-image:url({u})}}" for t, u in logos.items()),

@@ -405,13 +405,14 @@ The hourly `players.yml` refresh runs `players.py --live --week N`: games alread
 ## Playoff edition of the paper tab (user, 2026-12-22: "Adjust the paper tab for playoffs ... leave all other tabs alone")
 
 `postseason.py`, switched on by `league.json` `"playoff_paper": true` (Men Fantasizing only; other leagues keep the normal paper). It turns itself on for every edition after the last regular-season week and off again next season. The other four tabs keep their layout.
-Order: Breaking News → **Road to the Title** (bracket with seeds, byes and scores, next round's win chances, title odds) → stat tiles → biggest news → lead + sidebar → Scoreboard → Points by Position → Manager of the Week → Blotter + Missing Persons → Forecast → Matchup of the Week → Roster Radar → link card → Print. No hero score box (every bracket game is already in the biggest news).
+User, same day: "Biggest focus should be on the main playoffs and how the standings are shaking out for rest of the league. Reduce the amount of data significantly because people don't care about it as much this late into the season."
+Order: Breaking News → **Road to the Title** (bracket with seeds, byes and scores; title odds) → biggest news → lead (text only, max 760px) → **The Semifinals / The Championship** (win chance per game, one blurb) → **How It's Shaking Out** (teams no longer in the title hunt, in finishing order; "Final Standings", all 12, after the final) → Police Blotter → link card → Print.
+Left out until next season; don't add back during the playoffs: stat tiles, hero score box, sidebar, Scoreboard, Points by Position, Manager of the Week, Missing Persons, the consolation forecast, Matchup of the Week, Roster Radar. Their copy isn't needed (`pecking_notes` still is, for League & Teams). `layout_check.py` checks this list of sections on playoff editions and still compares the other four tabs with the published paper.
 - **Biggest news** = the week's bracket games only, closest first; consolation games never lead the paper. Upset = the lower seed won. Copy key `upsets`, same limits as before.
 - **Breaking News** = teams knocked out this week, and the champion after the final. Write `breaking` for each (render.py prints a NOTE for any missing). Tell the season's story there, the game's story in `upsets`; don't repeat lines.
-- **Lead**: no `hero` copy. The lead needs its own angle and may carry a small bar chart: `lead.viz`, same schema as the sidebar's `bars`.
-- **Scoreboard and Forecast**: bracket games first under the round's name, the rest under "Playing for pride".
-- **Matchup of the Week**: the bracket game with the smallest projected spread. **Roster Radar**: teams still alive; the rest fold under "Show the N teams already out".
-- **Title odds** are exact, same scoring model as Playoff Odds. **Print** includes the bracket.
+- **Lead**: no `hero` copy. The lead needs its own angle: headline, deck and one short paragraph.
+- **How It's Shaking Out** (`postseason.rest`): bracket teams rank by how far they got, then wins since going out, then seed; everyone else by record through this week, then points for. Arrows = places moved since last week. Forecast blurbs are only needed for bracket games.
+- **Title odds** are exact, same scoring model as Playoff Odds. **Print** includes the bracket, the next round and the standings.
 - `playoffs.py W` is for the regular season; for weeks 15+ read "Playoffs" in `weekN_facts.md`.
 - **Byes**: ESPN never marks a bye as decided, so `fetch_espn.py` used to think week 15 wasn't final (the 2026-12-22 scheduled edition stopped on this). Fixed the same day. A bye team's score counts for averages, points for, heat map and all-play, but there is no win or loss. Playoff Odds counts regular-season games only.
 - Checked with simulated weeks 16 and 17 (championship and champion states).

@@ -19,7 +19,7 @@ update RUNBOOK.md, the fantasizer-edition skill and the scheduled task).
 import re
 import sys
 
-OPTIONAL = {"announcements", "trades", "  trades", "forecast", "matchup", "block:hero", "block:breaking", "breaking", "bracket", "block:side"}  # bracket: Road to the Title, playoff editions only (postseason.py); block:side is part of the hero score box; breaking: only in weeks a team clinches or is eliminated
+OPTIONAL = {"announcements", "trades", "  trades", "forecast", "matchup", "block:hero", "block:breaking", "breaking", "block:side"}  # block:side is part of the hero score box; breaking: only in weeks a team clinches or is eliminated
 PANES = ["paper", "league", "player-stats", "proposals", "betting"]  # Betting added 2026-10-27
 # fixed blocks of the paper that have no id, found by class
 BLOCKS = [("hero", r'class="hero[" ]'), ("lead", r'class="lead[" ]'),
@@ -61,7 +61,16 @@ def main():
     bad = []
     if miss_b:
         bad.append("missing tabs in the new edition: " + ", ".join(miss_b))
+    # Playoff editions have their own paper tab (postseason.py): check its fixed sections; the other tabs compare as usual
+    po = ["bracket", "upsets", "block:lead", "shakeout", "blotter", "block:print"]
+    if "bracket" in b.get("paper", []):
+        got = [x for x in b["paper"] if x in po]
+        if got != po:
+            bad.append(f"[paper] playoff edition should have {po}, has {got}")
+    skip_paper = "bracket" in a.get("paper", []) or "bracket" in b.get("paper", [])
     for p in PANES:
+        if p == "paper" and skip_paper:
+            continue
         ra = [x for x in a.get(p, []) if x not in OPTIONAL]
         rb = [x for x in b.get(p, []) if x not in OPTIONAL]
         dropped = [x for x in ra if x not in rb]

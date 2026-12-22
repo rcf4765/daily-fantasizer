@@ -290,10 +290,9 @@ def matchup(short, W, F, records):
         return v or 0.0
     # The game is the one the Forecast (season averages) calls closest; its spread and O/U come from both teams'
     # best projected lineups (user, 2026-10-22), so they always agree with the slot-by-slot totals shown under it.
-    # Playoff editions (F["by_proj"]) pick the bracket game with the smallest PROJECTED spread instead.
-    cand = nw if F.get("by_proj") else [min(nw, key=lambda n: n["spread"])]  # same game the Forecast's season-average board calls closest
+    pick = min(nw, key=lambda n: n["spread"])  # same game the Forecast's season-average board calls closest
     lines = {}
-    for t in sorted({x for n in cand for x in (n["home"], n["away"])}):
+    for t in (pick["home"], pick["away"]):
         ps = [p for p in d.P if p.get("owner") == t]
         lines[t] = [(s, x, pj(x) if x else 0.0) for s, x in _lineup(ps, pj)]
     # kickers and defenses: our projection for that week (data/players/espn_kdst.json); the best one each team rosters
@@ -305,7 +304,6 @@ def matchup(short, W, F, records):
             best = max(c, key=lambda x: x["proj"][str(nxt)], default=None)
             lines[t].append((pos, {"name": best["name"]} if best else None, float(best["proj"][str(nxt)]) if best else 0.0))
     tot = {t: sum(v for _, _, v in lines[t]) for t in lines}
-    pick = min(cand, key=lambda n: abs(tot[n["home"]] - tot[n["away"]]))
     h, w = pick["home"], pick["away"]
     a, b = (h, w) if tot[h] >= tot[w] else (w, h)
     g = dict(spread=round((tot[a] - tot[b]) * 2) / 2, ou=round((tot[h] + tot[w]) * 2) / 2)

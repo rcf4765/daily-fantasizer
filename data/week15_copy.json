@@ -4,88 +4,9 @@
   "kicker": "Page one",
   "headline": "The Bye Saved Beefy",
   "deck": "The top seed scored 112.54 on its week off. All four quarterfinalists beat that.",
-  "viz": {
-   "type": "bars",
-   "rows": [
-    {
-     "team": 2,
-     "value": 139.98
-    },
-    {
-     "team": 11,
-     "value": 133.54
-    },
-    {
-     "team": 12,
-     "value": 115.28
-    },
-    {
-     "team": 1,
-     "value": 112.8
-    },
-    {
-     "team": 8,
-     "value": 112.54,
-     "alt": true
-    }
-   ]
-  },
   "paragraphs": [
-   "Josh Allen (32.54) and Jahmyr Gibbs (30.2) gave {T8} 62.74 points. The other seven starters combined for 49.80. Good week to have no opponent.",
-   "{S9}, the other team resting, scored 133.78. Only one team in the league did better, and it is {S9}'s semifinal opponent: {S2}."
+   "{S9}, the other team resting, scored 133.78. Only one team in the league did better, and it is next on the schedule: {S2}."
   ]
- },
- "sidebar": [
-  {
-   "style": "hi",
-   "kicker": "Strange but true",
-   "title": "The Week's Best Player Never Started",
-   "viz": {
-    "type": "bars",
-    "rows": [
-     {
-      "label": "Tetairoa McMillan (bench)",
-      "value": 34.1
-     },
-     {
-      "label": "Best starter anywhere",
-      "value": 32.54,
-      "alt": true
-     }
-    ]
-   },
-   "text": "Tetairoa McMillan's 34.1 beat every starter in the league. The Doughboys left him on the bench and never missed him."
-  }
- ],
- "recaps": {
-  "12-1": {
-   "headline": "See Page One",
-   "text": "Kenneth Walker III 24.8, Sean Tucker 21.3. DJ Moore 29.3 and Jordan Love 27.3 for Chimpanzini."
-  },
-  "2-11": {
-   "headline": "Doughboys Get Their Rematch",
-   "text": "Christian McCaffrey 28.2, Brock Purdy 22.58. Caleb Williams 32.54 and Chuba Hubbard 26.0 for Kazakhstan."
-  },
-  "7-5": {
-   "headline": "Magnificent, Too Late",
-   "text": "Ashton Jeanty 22.5, Jaxon Smith-Njigba 17.5. Bryce Young 30.5 off waivers for CeeDeez."
-  },
-  "3-4": {
-   "headline": "8D Snaps a Four-Game Skid",
-   "text": "Ja'Marr Chase 27.1, Cam Skattebo 19.2. Dak Prescott 28.04 for the Bruisers."
-  },
-  "6-10": {
-   "headline": "Pony Posts a Season Low",
-   "text": "Blake Corum 23.4 led IDK. Malik Nabers had 21.4 of Pony's 58.98."
-  }
- },
- "honor": {
-  "team": 12,
-  "big": "0.00",
-  "big_label": "pts left on bench",
-  "kicker": "Manager of the week",
-  "title": "Big Bedazzled Balls",
-  "text": "A perfect lineup in an elimination game. Sean Tucker, claimed off waivers this week, scored 21.3 on a 9.1 projection."
  },
  "blotter": [
   {
@@ -107,28 +28,6 @@
    "team": 9,
    "title": "Hid Khalil Shakir's 25.0",
    "text": "Best score on the roster, left on the bench. No opponent, no charges."
-  }
- ],
- "missing": [
-  {
-   "team": 5,
-   "player": "CeeDee Lamb",
-   "text": "Biggest miss of the week."
-  },
-  {
-   "team": 10,
-   "player": "Drake London",
-   "text": "Not a single point."
-  },
-  {
-   "team": 3,
-   "player": "Carnell Tate",
-   "text": "Had 23.2 a week ago."
-  },
-  {
-   "team": 6,
-   "player": "C.J. Stroud",
-   "text": "About half of what was promised."
   }
  ],
  "pecking_notes": {
