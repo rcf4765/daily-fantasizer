@@ -65,7 +65,7 @@ def crest(url):
 def main():
     L = get([("view", "mTeam"), ("view", "mSettings"), ("view", "mStatus"), ("view", "mMatchupScore")])
     sched = L["schedule"]
-    final = sorted({s["matchupPeriodId"] for s in sched} - {s["matchupPeriodId"] for s in sched if s.get("winner", "UNDECIDED") == "UNDECIDED"})
+    final = sorted({s["matchupPeriodId"] for s in sched} - {s["matchupPeriodId"] for s in sched if s.get("winner", "UNDECIDED") == "UNDECIDED" and s.get("away")})  # a playoff bye has no opponent and stays UNDECIDED on ESPN forever; it must not hold the week back (2026-12-22)
     W = int(os.environ.get("WEEK") or 0) or (final[-1] if final else 0)
     if not W:
         print("No completed week yet; nothing to do."); return
