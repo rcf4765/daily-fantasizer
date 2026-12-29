@@ -1,0 +1,70 @@
+{
+ "week": 16,
+ "lead": {
+  "kicker": "Page one",
+  "headline": "The Six Seed Wants the Belt",
+  "deck": "Detroit Doughboys got in last, then beat the No. 3 and No. 2 seeds. Big Beefy Boys is all that's left.",
+  "paragraphs": [
+   "{S8} has the most wins (11) and points (2049.4) in the league and has won four straight. It has lost to {S2} once, in week 9."
+  ]
+ },
+ "upsets": {
+  "8-12": {
+   "headline": "Picked Up the Wrong Defense",
+   "text": "{S12} picked up the Chargers D/ST, started it for 8.0, and watched the benched Chiefs D/ST score 14.0. Lost by 5.66. {S8}: 3–0 against them, headed to the final."
+  },
+  "2-9": {
+   "headline": "No. 6 Seed Crashes the Final",
+   "text": "{S2} benched Garrett Wilson's 25.6 and still won by 21.32, its second straight upset of a higher seed. {S9} sat its top scorer for a second straight week."
+  }
+ },
+ "breaking": {
+  "12": {
+   "headline": "Bedazzled Out: Best All-Play Record, No Ring",
+   "text": "{S12} went 122–54 in all-play, the best mark in the league, and scored 140.08 in the semifinal. It also went 0–3 against {S8} this season. The third one ended it."
+  },
+  "9": {
+   "headline": "Travis's Bye Week Never Ended",
+   "text": "{S9} went 10–4, earned a bye, then scored 83.98 in its only playoff game: a season low, under its previous worst of 88.34 from week 2. One and done."
+  }
+ },
+ "forecast_blurbs": {
+  "8-2": "Beefy by 7.5 on the line."
+ },
+ "blotter": [
+  {
+   "team": 3,
+   "title": "Three Zeros, Again",
+   "text": "Jaxson Dart, Terry McLaurin and Carnell Tate: 0.0 each. Bo Nix's 18.44 sat. League season low: 44.1."
+  },
+  {
+   "team": 4,
+   "title": "Three Ghosts and a Negative Kicker",
+   "text": "Bijan Robinson, Saquon Barkley, Malik Washington: 0.0. Chris Boswell: −1.0. Quentin Johnston's 15.4 sat."
+  },
+  {
+   "team": 11,
+   "title": "Sat 21.2, Started 0.4",
+   "text": "Derrick Henry: 0.4 on a 14.0 projection. Jacory Croskey-Merritt's 21.2 sat. Season low: 80.3."
+  },
+  {
+   "team": 6,
+   "title": "Fielded Two Projected Zeros",
+   "text": "Chase Brown and Zach Charbonnet started for 0.0. Alvin Kamara's 10.3 sat. All-play: 1–10."
+  }
+ ],
+ "pecking_notes": {
+  "12": "Best all-play record, out in semis.",
+  "8": "One win from the title.",
+  "11": "Season low: 80.3.",
+  "1": "Snapped a three-game losing streak.",
+  "2": "Sixth seed, now in the final.",
+  "9": "Season low, at the worst time.",
+  "5": "Benched Emeka Egbuka's 22.9.",
+  "7": "Three straight wins.",
+  "4": "Thirteen losses.",
+  "10": "Started Drake London, projected zero.",
+  "6": "All-play 1–10 this week.",
+  "3": "Twelve losses."
+ }
+}
