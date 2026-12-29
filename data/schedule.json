@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-23T16:41:44.766813Z",
+ "fetched_at": "2026-12-29T10:59:21.803469Z",
  "regweeks": 14,
  "playoff_teams": 6,
  "games": [
@@ -541,34 +541,70 @@
    "wk": 16,
    "home": 5,
    "away": 3,
-   "winner": "UNDECIDED"
+   "winner": "HOME"
   },
   {
    "wk": 16,
    "home": 7,
    "away": 6,
-   "winner": "UNDECIDED"
+   "winner": "HOME"
   },
   {
    "wk": 16,
    "home": 8,
    "away": 12,
-   "winner": "UNDECIDED"
+   "winner": "HOME"
   },
   {
    "wk": 16,
    "home": 9,
    "away": 2,
-   "winner": "UNDECIDED"
+   "winner": "AWAY"
   },
   {
    "wk": 16,
    "home": 10,
    "away": 4,
-   "winner": "UNDECIDED"
+   "winner": "HOME"
   },
   {
    "wk": 16,
+   "home": 11,
+   "away": 1,
+   "winner": "AWAY"
+  },
+  {
+   "wk": 17,
+   "home": 4,
+   "away": 3,
+   "winner": "UNDECIDED"
+  },
+  {
+   "wk": 17,
+   "home": 7,
+   "away": 5,
+   "winner": "UNDECIDED"
+  },
+  {
+   "wk": 17,
+   "home": 8,
+   "away": 2,
+   "winner": "UNDECIDED"
+  },
+  {
+   "wk": 17,
+   "home": 9,
+   "away": 12,
+   "winner": "UNDECIDED"
+  },
+  {
+   "wk": 17,
+   "home": 10,
+   "away": 6,
+   "winner": "UNDECIDED"
+  },
+  {
+   "wk": 17,
    "home": 11,
    "away": 1,
    "winner": "UNDECIDED"
